@@ -12,4 +12,9 @@ public class TestController {
     {
         return "Hello welcome to GitHub Action Demo.";
     }
+    @GetMapping("/message")
+    public String getTestMessage2()
+    {
+        return "This is a message from GitHub Action Demo.";
+    }
 }
