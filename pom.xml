@@ -98,6 +98,7 @@
 				</executions>
 			</plugin>
 		</plugins>
+		<finalName>cwc-github-actions</finalName>
 	</build>
 
 </project>
