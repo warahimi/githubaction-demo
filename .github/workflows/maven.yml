@@ -6,6 +6,49 @@
 # separate terms of service, privacy policy, and support
 # documentation.
 
+#name: Java CI with Maven
+#
+#on:
+#  push:
+#    branches: [ "master" ]
+#  pull_request:
+#    branches: [ "master" ]
+#
+#jobs:
+#  build:
+#    runs-on: ubuntu-latest
+#
+#    steps:
+#      - uses: actions/checkout@v4
+#
+#      - name: Set up JDK 21
+#        uses: actions/setup-java@v4
+#        with:
+#          java-version: '21'
+#          distribution: 'temurin'
+#          cache: maven
+#      - name: Build with Maven
+#        run: mvn clean install
+#
+## Steps for creating the docker image and pushing it to the dockerhub.
+#
+## 1. Login to the DockerHub.
+#
+## 2. Build docker image.
+#
+## 3. Push the image to the DockerHub.
+#
+#      - uses: mr-smithers-excellent/docker-build-push@v7
+#        name: Build & push Docker image
+#        with:
+#          image: warahimi/cwc-github-actions
+#          tags: v1, latest
+#          registry: docker.io
+#          dockerfile: Dockerfile
+#          username: ${{ secrets.DOCKER_USERNAME }}
+#          password: ${{ secrets.DOCKER_PASSWORD }}
+
+
 name: Java CI with Maven
 
 on:
@@ -27,17 +70,12 @@ jobs:
           java-version: '21'
           distribution: 'temurin'
           cache: maven
+
       - name: Build with Maven
-        run: mvn clean install
+        run: mvn clean package
 
-# Steps for creating the docker image and pushing it to the dockerhub.
-
-# 1. Login to the DockerHub.
-
-# 2. Build docker image.
-
-      - uses: mr-smithers-excellent/docker-build-push@v7
-        name: Build & push Docker image
+      - name: Build & push Docker image
+        uses: mr-smithers-excellent/docker-build-push@v7
         with:
           image: warahimi/cwc-github-actions
           tags: v1, latest
@@ -46,4 +84,3 @@ jobs:
           username: ${{ secrets.DOCKER_USERNAME }}
           password: ${{ secrets.DOCKER_PASSWORD }}
 
-# 3. Push the image to the DockerHub.

@@ -1,4 +1,7 @@
-FROM openjdk:21
+FROM eclipse-temurin:21-jdk
+
 EXPOSE 9090
-ADD target/cwc-github-actions.jar cwc-github-actions.jar
+
+COPY target/*.jar cwc-github-actions.jar
+
 ENTRYPOINT ["java", "-jar", "/cwc-github-actions.jar"]
